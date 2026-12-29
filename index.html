@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clear Mic Lab</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><header><div class="logo">◉</div><div><h1>Clear Mic Lab</h1><p>Explore a cleaner microphone signal</p></div><span class="badge">LOCAL PROTOTYPE</span></header>
+<section class="hero"><div><span class="eyebrow">YOUR AUDIO WORKSPACE</span><h2>Make your voice<br><em>the focus.</em></h2><p>Try browser noise suppression, monitor your microphone, and record a sample to hear the difference.</p></div><div class="orb" aria-hidden="true">〰</div></section>
+<section class="panel"><div class="panel-heading"><div><h3>Microphone setup</h3><p>Audio stays in your browser.</p></div><span id="status" class="status" role="status">Not connected</span></div>
+<label for="device">INPUT DEVICE</label><select id="device"><option value="">Default microphone</option></select>
+<label for="output">OUTPUT DEVICE</label><select id="output" disabled><option value="">Default output</option></select><p class="output-help">Choose a virtual cable output to route audio to another app, then select that cable's recording input in the calling app. Audio plays only while monitoring is on.</p>
+<label for="mode">NOISE SUPPRESSION</label><select id="mode"><option value="rnnoise">AI noise suppression (RNNoise)</option><option value="browser">Browser noise suppression</option><option value="off">Off</option></select><p class="output-help">RNNoise runs locally. Compare modes with the same voice and background noise.</p>
+<div class="meter-row"><span>INPUT LEVEL</span><span id="levelText">—</span></div><div class="meter"><div id="level"></div></div><p id="details" class="details">Connect your microphone to see its settings.</p>
+<div class="actions"><button id="connect" class="primary">Connect microphone</button><button id="monitor" disabled>Start audio output</button><button id="record" disabled>Start recording</button></div><p class="hint">Use headphones when sending audio to speakers to avoid feedback.</p><div id="error" class="error" role="alert"></div>
+<div id="playback" hidden><div class="divider"></div><strong>Your recordings</strong><p>Listen to each sample and download it before closing this page.</p><div id="recordings"></div></div></section>
+<footer>Independent prototype · Browser support and results vary · No virtual microphone installed</footer></main><script type="module" src="/app.js"></script></body></html>

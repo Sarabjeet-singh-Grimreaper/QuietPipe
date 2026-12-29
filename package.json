@@ -1,0 +1,1 @@
+{"name":"clear-mic-lab","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --test audio-processor-core.test.ts"},"engines":{"node":">=22"},"dependencies":{"@sapphi-red/web-noise-suppressor":"0.4.2"}}

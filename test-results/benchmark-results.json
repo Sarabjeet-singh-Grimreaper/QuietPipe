@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-12-29T05:58:19.525Z",
+  "mode": "synthetic-smoke-test",
+  "disclaimer": "Synthetic pink-noise + dual-tone fixture ONLY. Validates harness execution, wall-time/RTF, and noise-floor delta. NOT valid for speech WER, MOS, or task extraction evaluation.",
+  "unavailableConditions": [
+    "ffmpeg-arnndn (supply --rnnoise-model <file.rnnn>)",
+    "krisp (requires Krisp Microphone endpoint active in Windows + recorded clips)",
+    "browser-nse (requires Chrome WebRTC capture)",
+    "deepfilternet (requires DeepFilterNet CLI or ONNX runtime + weights)"
+  ],
+  "results": [
+    {
+      "clip": "synthetic_smoke_5s.wav",
+      "condition": "unprocessed",
+      "note": "Raw baseline resampled to 16 kHz mono",
+      "ok": true,
+      "durationSec": 5,
+      "wallTimeMs": 112.79,
+      "realTimeFactor": 0.0226,
+      "noiseFloorDb": -36.88,
+      "signalPlusNoiseDb": -30.96,
+      "snrEstimateDb": 5.93,
+      "wer": null,
+      "taskExtractionAccuracy": null,
+      "mos": null
+    },
+    {
+      "clip": "synthetic_smoke_5s.wav",
+      "condition": "ffmpeg-hpf",
+      "note": "80 Hz high-pass (rumble attenuation)",
+      "ok": true,
+      "durationSec": 5,
+      "wallTimeMs": 102.91,
+      "realTimeFactor": 0.0206,
+      "noiseFloorDb": -39.33,
+      "signalPlusNoiseDb": -31.51,
+      "snrEstimateDb": 7.82,
+      "wer": null,
+      "taskExtractionAccuracy": null,
+      "mos": null
+    },
+    {
+      "clip": "synthetic_smoke_5s.wav",
+      "condition": "ffmpeg-afftdn",
+      "note": "FFmpeg FFT spectral denoiser",
+      "ok": true,
+      "durationSec": 5,
+      "wallTimeMs": 125.94,
+      "realTimeFactor": 0.0252,
+      "noiseFloorDb": -50.45,
+      "signalPlusNoiseDb": -32.81,
+      "snrEstimateDb": 17.64,
+      "wer": null,
+      "taskExtractionAccuracy": null,
+      "mos": null
+    },
+    {
+      "clip": "synthetic_smoke_5s.wav",
+      "condition": "ffmpeg-anlmdn",
+      "note": "FFmpeg Non-Local Means denoiser (16 kHz)",
+      "ok": true,
+      "durationSec": 5,
+      "wallTimeMs": 144.22,
+      "realTimeFactor": 0.0288,
+      "noiseFloorDb": -39.32,
+      "signalPlusNoiseDb": -31.51,
+      "snrEstimateDb": 7.8,
+      "wer": null,
+      "taskExtractionAccuracy": null,
+      "mos": null
+    }
+  ]
+}
