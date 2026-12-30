@@ -14,6 +14,7 @@ async function devices() {
 }
 function stop() {
   cancelAnimationFrame(animation);
+  document.getElementById('details').textContent = 'Connect your microphone to see its settings.';
   if (recorder && recorder.state !== 'inactive') recorder.stop();
   stream?.getTracks().forEach(track => track.stop());
   processedStream?.getTracks().forEach(track => track.stop());
@@ -102,4 +103,5 @@ record.addEventListener('click', () => {
 for (const control of [device, mode]) control.addEventListener('change', () => { if (stream) start(); });
 if (!navigator.mediaDevices?.getUserMedia) { connect.disabled = true; $('error').textContent = 'Microphone capture requires a supported browser and localhost or HTTPS.'; }
 else devices().catch(() => {});
+navigator.mediaDevices?.addEventListener('devicechange', () => { devices().catch(() => {}); });
 window.addEventListener('beforeunload', () => { stop(); for (const url of recordingUrls) URL.revokeObjectURL(url); });

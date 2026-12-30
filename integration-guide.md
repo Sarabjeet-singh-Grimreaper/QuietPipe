@@ -1,5 +1,7 @@
 # Taskora Audio Noise Suppression Integration Guide
 
+> **Prototype status:** This guide contains outdated examples and unverified performance and language claims. The current web-speech hook starts recognition separately and does not send its processed audio to recognition. Do not use this guide as a production integration recipe. The browser app and the TypeScript core are separate pipelines. Validate a processed-track or streaming transcription integration and compare real speech before deployment.
+
 ## Overview
 This guide documents the integration of noise suppression into Taskora's voice-powered task capture workflow. The prototype adds a configurable audio processing step between microphone capture and Web Speech API transcription.
 
